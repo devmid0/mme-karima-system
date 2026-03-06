@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mme Karima System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <header class="header">
+            <h1 class="app-title">Mme Karima System</h1>
+        </header>
+
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="ابحث عن طالب..." class="search-input">
+                <div class="search-icon">🔍</div>
+            </div>
+        </section>
+
+        <section class="add-student-section">
+            <h2 class="section-title">إضافة طالب جديد</h2>
+            <form id="addStudentForm" class="student-form">
+                <div class="form-group">
+                    <label for="studentName" class="form-label">أسم الطالب</label>
+                    <input type="text" id="studentName" placeholder="أدخل أسم الطالب" class="text-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الصف الدراسي</label>
+                    <div class="chips-container">
+                    <button type="button" class="chip grade-chip" data-grade="الأول الثانوي" data-level="1">الأول الثانوي</button> 
+                        <button type="button" class="chip grade-chip" data-grade="الثاني الثانوي" data-level="2">الثاني الثانوي</button>
+                        <button type="button" class="chip grade-chip" data-grade="الثالث الثانوي" data-level="3">الثالث الثانوي</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">قيمة الدفع</label>
+                    <div class="chips-container" id="paymentChipsContainer">
+                        <button type="button" class="chip payment-chip active">150 ج.م</button>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="addBtn">إضافة طالب</button>
+            </form>
+        </section>
+
+        <section class="students-section">
+            <h2 class="section-title">قائمة الطلاب</h2>
+            <div id="studentsList" class="students-list"></div>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📚</div>
+                <p>لا يوجد طلاب مسجلين حتى الآن</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">إجمالي الطلاب</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRevenue">0</div>
+                    <div class="stat-label">إجمالي الإيرادات</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="app_v2.js.js"></script>
+</body>
+</html>
